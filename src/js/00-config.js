@@ -1,0 +1,1 @@
+window.NEURAL_STRATA_API = window.NEURAL_STRATA_API || '';

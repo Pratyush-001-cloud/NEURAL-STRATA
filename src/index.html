@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Neural Strata — slope-stability monitoring, underground routing and evacuation control dashboard." />
+<title>Neural Strata — Sector Overview</title>
+<link rel="stylesheet" href="css/core.css">
+<link rel="stylesheet" href="css/decks.css">
+<link rel="stylesheet" href="css/access.css">
+<link rel="stylesheet" href="css/deck-tabs.css">
+<script src="js/00-config.js"></script>
+</head>
+<body class="nsLocked">
+<a class="skip" href="#mainStage">Skip to dashboard</a>
+  <div id="nsLogin" class="login" role="dialog" aria-modal="true" aria-label="Sign in to the strata monitoring platform">
+    <div class="lg-bg" aria-hidden="true"></div>
+
+    <div class="lg-top">
+      <div class="lg-hazard" aria-hidden="true"></div>
+      <div class="lg-topbar">
+        <span class="lg-tag"><i class="lg-shield" aria-hidden="true">⚠</i>RESTRICTED AREA · AUTHORISED PERSONNEL ONLY · CMR 1957 / REG. 137</span>
+        <span class="lg-topmeta">
+          <span class="lg-led g"></span>DGMS LINK OK
+          <span class="lg-led a"></span>MESH 10/10
+          <span class="lg-led g blink"></span>EDGE HUB SYNCED
+          <span class="lg-clock" id="lgClock">--:--:--</span>
+          <span class="lg-ist">IST</span>
+          <span class="lg-term">TERMINAL <b id="lgTerm">KUS-CR-01</b></span>
+        </span>
+      </div>
+      <div class="lg-hazard flip" aria-hidden="true"></div>
+    </div>
+
+    <div class="lg-wrap">
+      <div class="lg-body">
+
+        <div class="lg-left">
+          <section class="lg-plate lg-brandplate">
+            <span class="lg-bolt tl"></span><span class="lg-bolt tr"></span>
+            <span class="lg-bolt bl"></span><span class="lg-bolt br"></span>
+            <div class="lg-mark" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <path d="M8 52h48"/>
+                <path d="M14 52V22l18-12 18 12v30"/>
+                <path d="M24 52V34h16v18M32 10v10"/>
+                <path d="M14 30h36M32 22v-6"/>
+                <circle cx="32" cy="40" r="3.2"/>
+                <path d="M46 22h10M51 17v10" opacity=".5"/>
+              </svg>
+            </div>
+            <div class="lg-brandtext">
+              <h1>NEURAL<span>STRATA</span></h1>
+              <p>Strata monitoring &amp; subsidence control platform</p>
+              <div class="lg-chips">
+                <span>KUSUNDA COLLIERY</span><span>ECL · JHARIA</span><span>DGPS RL +200 m</span><span id="lgBuildChip">BUILD —</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="lg-plate lg-live" aria-label="System status">
+            <span class="lg-bolt tl"></span><span class="lg-bolt tr"></span>
+            <span class="lg-bolt bl"></span><span class="lg-bolt br"></span>
+            <div class="lg-live-h">PLANT STATUS · LIVE FROM THE TELEMETRY BUS</div>
+            <div class="lg-live-grid">
+              <div class="lg-live-row"><span class="lg-led g blink"></span><b>SITE NETWORK</b><em id="lgStatMesh">4 / 4 surface nodes · double ring + 2 evac buses</em></div>
+              <div class="lg-live-row"><span class="lg-led a"></span><b>EDGE MINI-HUB</b><em id="lgStatEdge">433 MHz · offline buffer 0 %</em></div>
+              <div class="lg-live-row"><span class="lg-led g"></span><b>STABILITY INDEX</b><em id="lgStatIdx">Panel P-3 · GREEN · 89 / 100</em></div>
+              <div class="lg-live-row"><span class="lg-led v"></span><b>AUDIT LEDGER</b><em id="lgStatLed">hash-chained · tamper-evident</em></div>
+              <div class="lg-live-row"><span class="lg-led g blink" id="lgLedBbx"></span><b>SD BLACKBOX</b><em id="lgStatBbx">chunk_0042 · 3,712 MB free</em></div>
+              <div class="lg-live-row"><span class="lg-led g" id="lgLedCld"></span><b>CLOUD SYNC</b><em id="lgStatCld">100 % synced · outbox 0 pending</em></div>
+            </div>
+          </section>
+
+          <section class="lg-roles-wrap">
+            <div class="lg-h"><i></i>STEP 01 · SELECT YOUR DUTY STATION</div>
+            <div class="lg-roles" id="lgRoles" role="radiogroup" aria-label="Duty role"></div>
+          </section>
+
+          <section class="lg-matrix-wrap">
+            <div class="lg-h"><i></i>ACCESS MATRIX · WHO MAY OPEN WHAT</div>
+            <div class="lg-matrix" id="lgMatrix" aria-label="Workspace access per role"></div>
+          </section>
+        </div>
+
+        <div class="lg-right">
+          <form class="lg-plate lg-console" id="lgForm" novalidate>
+            <span class="lg-bolt tl"></span><span class="lg-bolt tr"></span>
+            <span class="lg-bolt bl"></span><span class="lg-bolt br"></span>
+            <div class="lg-console-head">
+              <span class="lg-console-title">ACCESS CONTROL TERMINAL</span>
+              <span class="lg-console-state" id="lgConsoleState">AWAITING CREDENTIALS</span>
+            </div>
+
+            <div class="lg-h sm"><i></i>STEP 02 · CREDENTIALS</div>
+
+            <div class="lg-rolebadge" id="lgRoleBadge">
+              <b>NO DUTY STATION SELECTED</b><span>choose a role on the left to open the console</span>
+            </div>
+
+            <label class="lg-field">
+              <span>OPERATOR / OFFICER ID</span>
+              <input id="lgId" name="username" type="text" autocomplete="username" spellcheck="false"
+                placeholder="ECL-4471" maxlength="18">
+            </label>
+
+            <label class="lg-field">
+              <span>PASSWORD / PIN</span>
+              <span class="lg-pw">
+                <input id="lgPin" name="password" type="password" autocomplete="current-password"
+                  placeholder="····" maxlength="24" inputmode="numeric">
+                <button type="button" id="lgEye" aria-label="Show password">SHOW</button>
+              </span>
+            </label>
+
+            <div class="lg-keypad" id="lgKeypad" aria-label="PIN keypad">
+              <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button>
+              <button type="button" data-k="3">3</button><button type="button" data-k="4">4</button>
+              <button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+              <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button>
+              <button type="button" data-k="9">9</button>
+              <button type="button" data-k="clr" class="fn">CLR</button>
+              <button type="button" data-k="0">0</button>
+              <button type="button" data-k="del" class="fn">⌫</button>
+            </div>
+
+            <label class="lg-check">
+              <input type="checkbox" id="lgRemember" checked>
+              <span>Hold this duty session on the control-room terminal</span>
+            </label>
+
+            <div class="lg-err" id="lgErr" role="alert" aria-live="polite"></div>
+
+            <button type="submit" class="lg-go" id="lgGo">
+              <span class="lg-go-stripe" aria-hidden="true"></span>
+              <span class="lg-go-txt">UNLOCK CONSOLE</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+            </button>
+
+          </form>
+        </div>
+      </div>
+
+      <footer class="lg-foot">
+        <span class="lg-ver">v4.2 · ECL-KUS · BUILD <b id="lgBuild">—</b></span>
+      </footer>
+    </div>
+
+    <div class="lg-hazard foot" aria-hidden="true"></div>
+
+    <div class="lg-fallback" id="lgFallback">
+      <b>The platform's script layer did not load in this browser</b> — the sign-in console cannot accept
+      credentials here. This usually means the file was opened inside a restricted preview frame, or scripting is
+      blocked for it.
+      <br>Open <b>index.html</b> in its own browser tab (or download it and open it locally) to sign in normally.
+      <button type="button" id="lgSkip">CONTINUE IN READ-ONLY PREVIEW →</button>
+    </div>
+
+    <script src="js/01-landing-shell.js"></script>
+  </div>
+
+<div class="app">
+
+  <nav class="rail" aria-label="Primary views">
+    <div class="ri on" data-view="overview" title="Sector Overview" role="button" tabindex="0" aria-label="Sector Overview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/>
+        <rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+    </div>
+    <div class="ri" data-view="telemetry" title="Telemetry" role="button" tabindex="0" aria-label="Telemetry">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <path d="M3 20h18"/><rect x="5" y="11" width="3.4" height="6" rx="1"/>
+        <rect x="10.3" y="6" width="3.4" height="11" rx="1"/><rect x="15.6" y="9" width="3.4" height="8" rx="1"/></svg>
+    </div>
+    <div class="ri" data-view="control" title="Control &amp; thresholds" role="button" tabindex="0" aria-label="Control &amp; thresholds">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <circle cx="12" cy="12" r="3.2"/>
+        <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.2 5.2l2.1 2.1M16.7 16.7l2.1 2.1M18.8 5.2l-2.1 2.1M7.3 16.7l-2.1 2.1"/></svg>
+    </div>
+    <div class="ri" data-view="records" title="Muster &amp; log" role="button" tabindex="0" aria-label="Muster &amp; log">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
+    </div>
+    <div class="ri" data-view="evacmap" title="Evacuation map" role="button" tabindex="0" aria-label="Evacuation map">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>
+    </div>
+    <div class="ri" data-view="ai" title="AI Prediction" role="button" tabindex="0" aria-label="AI Prediction">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <path d="M12 3a4 4 0 0 0-4 4 4 4 0 0 0-3 7 4 4 0 0 0 3 6.5h8a4 4 0 0 0 3-6.5 4 4 0 0 0-3-7 4 4 0 0 0-4-4z"/>
+        <path d="M12 3v18M8 9h8M8 15h8"/></svg>
+    </div>
+        <div class="ri ri-deck" data-view="operator" title="Mine operator deck" role="button" tabindex="0" aria-label="Mine operator shift command deck">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.2 14a8.8 8.8 0 0 1 17.6 0"/><path d="M2 14h20"/>
+        <path d="M9 8.6V5.4h6v3.2"/><path d="M12 5.4V2.6"/><path d="M5.4 17.4h13.2"/></svg>
+    </div>
+    <div class="ri ri-deck" data-view="planner" title="Mine planner / geologist deck" role="button" tabindex="0" aria-label="Mine planner and geologist deck">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3 3 7.5 12 12l9-4.5L12 3z"/><path d="M3 12.2 12 16.7l9-4.5"/>
+        <path d="M3 16.7 12 21.2l9-4.5"/><circle cx="12" cy="7.5" r="1.3"/></svg>
+    </div>
+    <div class="ri ri-deck" data-view="regulator" title="DGMS regulator deck" role="button" tabindex="0" aria-label="Regulator and DGMS officer deck">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2.8 4.6 5.6v6.1c0 4.6 3.1 8 7.4 9.5 4.3-1.5 7.4-4.9 7.4-9.5V5.6L12 2.8z"/>
+        <path d="m8.8 11.8 2.3 2.4 4.2-4.6"/></svg>
+    </div>
+
+    <div class="sp"></div>
+    <div class="ri" title="Sign out" role="button" tabindex="0" aria-label="Sign out">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M16 16l4-4-4-4M20 12H10"/></svg>
+    </div>
+  </nav>
+
+  <main class="stage" id="mainStage" tabindex="-1">
+    <canvas id="heroSurf" role="img" aria-label="Surface plan view: sensor mesh, plant and tank farm"></canvas>
+    <canvas id="heroUg" role="img" aria-label="Underground 3D evacuation network: two levels, shafts, RFID tags and live Dijkstra routes"></canvas>
+    <div class="vignette"></div>
+    <div class="panicveil"></div>
+    <div class="panelsBtn" id="panelsBtn" role="button" tabindex="0" aria-label="Toggle instrument panels">
+      <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M4 6h16M4 12h16M4 18h16"/></svg>PANELS</div>
+
+    <div class="stab stab-l" id="stabL" role="button" tabindex="0" aria-pressed="false"
+      title="Sensor strip — slide out of the way">
+      <i class="sdot" id="stabDotL"></i>
+      <i class="gl"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor"
+        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 7 12l8 8"/></svg></i>
+      <span>SENSORS</span>
+    </div>
+    <div class="stab stab-r" id="stabR" role="button" tabindex="0" aria-pressed="false"
+      title="Metric panels — slide out of the way">
+      <i class="gl"><svg viewBox="0 0 24 24" width="10" height="10" fill="none" stroke="currentColor"
+        stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></i>
+      <span>METRICS</span>
+      <i class="sdot" id="stabDotR"></i>
+    </div>
+
+    <div class="title">
+      <h1>Sector Overview</h1>
+      <div class="on"><i id="linkDot" style="background:#8b8178;box-shadow:none"></i><span id="linkTxt">Connecting…</span>
+        <span style="color:var(--faint)">·</span><span id="modeLine">Surface 2D plan · north up</span>
+        <span style="color:var(--faint)">·</span>
+        <button type="button" class="bbxled" id="bbxLed" role="status" aria-live="polite"
+          title="Underground blackbox &amp; cloud sync · ACTIVE — click to open the operator deck"><i></i><span id="bbxLedTx">BLACKBOX</span></button></div>
+    </div>
+
+    <div class="modebar" role="group" aria-label="Scene mode">
+      <button class="mb on" id="mbSurf" aria-pressed="true">SURFACE</button>
+      <button class="mb" id="mbUg" aria-pressed="false">UNDERGROUND</button>
+    </div>
+    <div class="lvl" id="lvlTabs" role="group" aria-label="Underground level filter">
+      <button class="lv on" data-lvl="all" aria-pressed="true">ALL LEVELS</button>
+      <button class="lv" data-lvl="l1" aria-pressed="false">LEVEL 1</button>
+      <button class="lv" data-lvl="l2" aria-pressed="false">LEVEL 2</button>
+    </div>
+
+    <div class="evacban" id="evacBanner" role="alert" aria-live="assertive" aria-hidden="true">
+      <div class="eb-l"><i class="eb-strobe"></i><b id="ebStage">EVACUATE</b></div>
+      <span class="eb-mini" id="ebMini">LEVEL 1 · S1+S2 HORN + STROBE</span>
+      <div class="eb-m">
+        <div class="eb-h" id="ebHead">LEVEL 1 · GROUND COLLAPSE PREDICTED</div>
+        <div class="eb-s" id="ebSub">S1 · S2 HORN + STROBE ON · M-01 SITE RELAY</div>
+      </div>
+      <div class="eb-r">
+        <button type="button" class="eb-btn" id="ebMap">EVAC MAP</button>
+        <button type="button" class="eb-btn mute" id="ebSilence" title="Silences the control-room speaker only — the horns on the masts keep sounding until the ground reads NOMINAL">SILENCE ROOM AUDIO</button>
+        <button type="button" class="eb-x" id="ebClose" aria-label="Dismiss the evacuation pop-up" title="Dismiss the pop-up to see the model — the alarm, horns and strobes stay live; click the ⚠ tag to bring it back">×</button>
+      </div>
+    </div>
+    <button type="button" class="evacpill" id="evacPill" aria-live="off" title="Evacuation alarm active — click to re-open the pop-up"><i></i><span id="evacPillTxt">⚠ EVACUATE · LEVEL 1 · SHOW</span></button>
+
+    <div class="tcards">
+      <div class="tc">
+        <div class="tc-h"><span class="dot" id="tcAdot"></span>TUNNEL A<em>L1 · HAULAGE</em></div>
+        <div class="tc-st" id="tcAst">OPEN</div>
+        <div class="tc-row"><span>DEPTH</span><b>RL +200 m</b></div>
+        <div class="tc-row"><span>AIRFLOW</span><b id="tcAair">4.2 m/s</b></div>
+        <div class="tc-row"><span>CREW INSIDE</span><b id="tcAcrew">3</b></div>
+        <div class="tc-row"><span>SAFE EXIT</span><b id="tcAexit" style="color:var(--ok)">MAIN SHAFT</b></div>
+      </div>
+      <div class="tc">
+        <div class="tc-h"><span class="dot" id="tcBdot"></span>TUNNEL B<em>L2 · CONVEYOR</em></div>
+        <div class="tc-st" id="tcBst">OPEN</div>
+        <div class="tc-row"><span>DEPTH</span><b>RL +186 m</b></div>
+        <div class="tc-row"><span>AIRFLOW</span><b id="tcBair">3.4 m/s</b></div>
+        <div class="tc-row"><span>CREW INSIDE</span><b id="tcBcrew">3</b></div>
+        <div class="tc-row"><span>SAFE EXIT</span><b id="tcBexit" style="color:var(--ok)">MAIN SHAFT</b></div>
+      </div>
+    </div>
+
+    <section class="attn glass" aria-label="System status">
+      <div class="hd"><i id="attnDot"></i><span id="attnTitle">Attention!</span></div>
+      <div class="msg" id="attnMsg" role="status" aria-live="polite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M12 3 1.8 20.5h20.4L12 3zM12 9.5v5M12 17.6v.1"/></svg>
+        <span id="attnText">Slope stable. Deformation acceleration near zero across all instrumented cells.</span>
+      </div>
+      <div class="ccn" id="ccNode" title="Main hub M-01 — surface gateway of the wireless sensor mesh">
+        <div class="ic">M1</div>
+        <div class="tx">
+          <b>Main Hub · M-01<em id="ccState">NOMINAL</em></b>
+          <span id="ccSub">4 SURFACE NODES · BUS</span>
+        </div>
+        <i id="ccDot"></i>
+      </div>
+      <div class="cctree" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="cells" id="cells"></div>
+      <div class="cellbar" id="cellBar" role="status" aria-live="polite">
+        <span class="dot"></span>
+        <b id="cbId">E3</b>
+        <span id="cbWhat">—</span>
+        <button id="cbOpen" type="button">OPEN E3 DETAIL ▸</button>
+        <button id="cbClear" type="button" aria-label="Clear cell selection">✕</button>
+      </div>
+      <button class="btn" id="mainBtn">Run failure drill</button>
+      <div class="mini">
+        <button id="scenarioBtn">SCENARIO CONSOLE ▸</button>
+      </div>
+    </section>
+
+    <section class="rfidHud glass" aria-label="RFID shaft tracking">
+      <div class="hd"><i style="background:var(--ok);box-shadow:0 0 10px var(--ok)"></i><span>3D evac · live RFID</span></div>
+      <div class="tun-counts">
+        <div class="box"><div class="n" id="t3dHead">00</div><div class="l">ACTIVE HEADCOUNT</div></div>
+        <div class="box"><div class="n" id="t3dHaz" style="color:var(--crit)">00</div><div class="l">IN DANGER ZONE</div></div>
+      </div>
+      <div class="tun-alert" id="t3dAlert">
+        <div class="k">DZ-01 · BLAST / HAZARD CORRIDOR</div>
+        <div class="t" id="t3dAlertTitle">HAZARD CORRIDOR CLEAR</div>
+        <div class="d" id="t3dAlertMsg">No RFID tags inside the designated danger volume (−52 ≤ z ≤ −36 m).</div>
+        <ul id="t3dAlertList"></ul>
+      </div>
+      <div class="tun-list" id="t3dList"></div>
+    </section>
+
+    <aside class="rcol" aria-label="Instrument panels">
+      <div class="rc glass">
+        <div class="ch"><b>Deformation</b><i id="defDot"></i></div>
+        <div class="gwrap">
+          <svg width="186" height="122" viewBox="0 0 182 120">
+            <defs>
+              <linearGradient id="gg" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#ff6b2c"/><stop offset="55%" stop-color="#ff9538"/>
+                <stop offset="100%" stop-color="#ffc061"/>
+              </linearGradient>
+            </defs>
+            <path d="M50 107 A58 58 0 1 1 132 107" fill="none" stroke="#332e2a"
+                  stroke-width="11" stroke-linecap="round"/>
+            <path id="gArc" d="M50 107 A58 58 0 1 1 132 107" fill="none" stroke="url(#gg)"
+                  stroke-width="11" stroke-linecap="round" stroke-dasharray="0 999"/>
+            <circle id="gKnob" cx="50" cy="107" r="5.2" fill="#fff"/>
+          </svg>
+          <div class="gval">
+            <div class="n"><span id="defVal">0.0</span><small> mm</small></div>
+            <div class="l" id="defLbl">Nominal</div>
+          </div>
+        </div>
+        <div class="row"><span>Tunnel ventilation</span><div class="tg on" id="tgVent" aria-label="Tunnel ventilation" role="switch" tabindex="0" aria-checked="true"><i></i></div></div>
+      </div>
+
+      <div class="rc glass">
+        <div class="ch"><b>Slope motion</b></div>
+        <div class="sphere">
+          <div class="sv">TILT<b><span id="sphTilt">0.0</span>°</b></div>
+          <svg width="112" height="112" viewBox="0 0 112 112">
+            <defs>
+              <clipPath id="cc"><circle cx="56" cy="56" r="45"/></clipPath>
+              <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffc061"/><stop offset="100%" stop-color="#e2761d"/>
+              </linearGradient>
+              <radialGradient id="sh" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="rgba(255,255,255,.32)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+              </radialGradient>
+            </defs>
+            <circle cx="56" cy="56" r="45" fill="#2a2521"/>
+            <g clip-path="url(#cc)">
+              <path id="liq" d="M0 70 Q28 62 56 70 T112 70 L112 112 L0 112 Z" fill="url(#lg)"/>
+            </g>
+            <circle cx="56" cy="56" r="45" fill="url(#sh)"/>
+            <circle cx="56" cy="56" r="45" fill="none" stroke="rgba(255,255,255,.10)"/>
+          </svg>
+          <div class="sv r">ACCEL<b><span id="sphAcc">0.00</span></b></div>
+        </div>
+        <div class="pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+          <span id="ttfPill">No failure convergence detected</span>
+        </div>
+      </div>
+
+      <div class="rc glass">
+        <div class="ch"><b>Underground</b></div>
+        <div class="row" style="border:none;padding-top:6px;margin-top:2px">
+          <span>Route A · haulage</span>
+          <b id="rA" style="font-family:var(--mono);font-size:12px;color:var(--ok)">OPEN</b></div>
+        <div class="row" style="padding-top:9px;margin-top:9px">
+          <span>Route B · conveyor</span>
+          <b id="rB" style="font-family:var(--mono);font-size:12px;color:var(--ok)">OPEN</b></div>
+        <div class="row"><span>Crew underground</span>
+          <b id="ugCount" style="font-family:var(--mono);font-size:12px">—</b></div>
+        <div class="row"><span>Predictive AI</span><div class="tg on" id="tgAI" aria-label="Predictive AI" role="switch" tabindex="0" aria-checked="true"><i></i></div></div>
+        <button class="btn" id="evacBtn" style="margin-top:13px;background:rgba(125,255,176,.12);
+          color:#7dffb0;border:1px solid rgba(125,255,176,.35);box-shadow:none">
+          🗺 &nbsp;OPEN EVACUATION MAP</button>
+      </div>
+
+            <div class="rc glass">
+        <div class="ch"><b>Site Network · Fail-Safe Topology</b><i id="meshDot" style="background:var(--ok);box-shadow:0 0 10px var(--ok)"></i></div>
+        <div class="row" style="border:none;padding-top:6px;margin-top:2px">
+          <span>Main hub M-01 (surface gateway)</span>
+          <b id="meshParent" style="font-family:var(--mono);font-size:12px;color:var(--ok)">ONLINE</b></div>
+        <div class="row">
+          <span>Surface strata nodes S1–S4 (433 MHz)</span>
+          <b id="meshOn" style="font-family:var(--mono);font-size:12px;color:var(--ok)">4 / 4</b></div>
+        <div class="row"><span>Underground double ring (MH-1 · MH-2)</span>
+          <b id="meshRing" style="font-family:var(--mono);font-size:12px;color:var(--ok)">INTACT (↻ ↺)</b></div>
+        <div class="row"><span>Mini hub buzzers (evacuation sirens)</span>
+          <b id="meshBuzz" style="font-family:var(--mono);font-size:12px;color:var(--ok)">4 / 4 ARMED</b></div>
+        <div class="row"><span>Evac junction boxes (JB-1A…JB-2B)</span>
+          <b id="meshJb" style="font-family:var(--mono);font-size:12px;color:var(--ok)">4 / 4</b></div>
+        <div class="row"><span>Evacuation guide lights (LEDs)</span>
+          <b id="meshLights" style="font-family:var(--mono);font-size:12px;color:var(--ok)">24 / 24</b></div>
+        <div class="row"><span>Underground sensor nodes</span>
+          <b id="meshUg" style="font-family:var(--mono);font-size:12px;color:var(--dim)">NONE (SURFACE MONITORED)</b></div>
+        <div class="row"><span>Network uptime (90-day)</span>
+          <b id="meshHealth" style="font-family:var(--mono);font-size:12px;color:var(--ok)">100%</b></div>
+        <div class="row"><span>Ring auto-wrap state</span>
+          <b id="meshRer" style="font-family:var(--mono);font-size:12px;color:var(--dim)">STANDBY</b></div>
+        <div class="row"><span>Last-gasp telemetry</span>
+          <b id="meshGasp" style="font-family:var(--mono);font-size:12px;color:var(--dim)">—</b></div>
+      </div>
+
+      <div class="rc glass">
+        <div class="ch"><b>Siren</b><i id="sirenDot" style="background:var(--faint);box-shadow:none"></i></div>
+        <div class="siren-pill" id="sirenPill">
+          <span id="sirenTxt">READY</span>
+          <span class="st" id="sirenLvl">—</span>
+        </div>
+        <div class="row"><span>Audio alarm</span><div class="tg on" id="tgSiren" aria-label="Audio alarm" role="switch" tabindex="0" aria-checked="true"><i></i></div></div>
+        <div class="row"><span>Surface-node horns</span><b id="hornTxt" style="font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint)">STANDBY · S1–S4</b></div>
+      </div>
+    </aside>
+
+    <div class="ticker">
+      <span>ADC 12-BIT · <b id="tkAdc">0</b></span><span class="sepp"></span>
+      <span>POLL <b>500 ms</b></span><span class="sepp"></span>
+      <span>SOURCE <b id="tkMode">…</b></span><span class="sepp"></span>
+      <span>SHIFT B · OVERMAN S. DAS</span><span class="sepp"></span>
+      <span id="tkClock">--:--:--</span>
+    </div>
+
+    <section class="view" id="v-telemetry">
+      <div class="vh"><div><h3>Telemetry</h3><p>Live derivation from the ESP32 feed · 120-second window</p></div>
+        <button class="vclose">Close</button></div>
+      <div class="grid2" style="margin-bottom:13px" id="nodeCards"></div>
+      <div class="panel" style="margin-bottom:13px">
+        <h4><span>PREDICTIVE ACCELERATION · d²x/dt²</span>
+          <span class="legend"><span><i style="background:#7cc6f0"></i>NODE 1</span>
+          <span><i style="background:#c4a6ff"></i>NODE 2</span>
+          <span><i style="background:#ff4d4d"></i>3.0 THRESHOLD</span></span></h4>
+        <div class="pb"><div class="chartbox"><canvas class="ch" id="cAcc"></canvas></div></div>
+      </div>
+      <div class="grid2">
+        <div class="panel"><h4>SURFACE DISPLACEMENT · 0–100 mm</h4>
+          <div class="pb"><div class="chartbox" style="height:150px"><canvas class="ch" id="cDisp"></canvas></div></div></div>
+        <div class="panel"><h4>SURFACE INCLINE · −45° / +45°</h4>
+          <div class="pb"><div class="chartbox" style="height:150px"><canvas class="ch" id="cTilt"></canvas></div></div></div>
+      </div>
+      <div class="panel" style="margin-top:13px">
+        <h4><span>INVERSE VELOCITY · 1/v FAILURE FORECAST</span>
+          <span class="legend"><span><i style="background:#7cc6f0"></i>NODE 1</span>
+          <span><i style="background:#c4a6ff"></i>NODE 2</span></span></h4>
+        <div class="pb"><div class="chartbox" style="height:150px"><canvas class="ch" id="cInv"></canvas></div>
+          </div>
+      </div>
+    </section>
+
+    <section class="view" id="v-node">
+      <div class="vh"><div><h3 id="ndTitle">Mesh node</h3><p id="ndLead">Per-cell detail · sensor mesh</p></div>
+        <div style="display:flex;gap:8px">
+          <button class="vclose" id="ndLocate">Show on model</button>
+          <button class="vclose">Close</button></div></div>
+      <div class="nodenav" id="ndNav" role="group" aria-label="Select mesh cell"></div>
+      <div class="nodehero" id="ndHero">
+        <div class="big" id="ndBig">E3</div>
+        <div class="txt"><h5 id="ndName">Cell E3</h5><p id="ndSub">—</p></div>
+        <div class="badge" id="ndBadge">NOMINAL</div>
+      </div>
+      <div class="grid2" style="margin-bottom:13px">
+        <div class="panel"><h4>CELL READINGS</h4><div class="pb">
+          <div class="metrics">
+            <div class="m"><div class="k">DISPLACEMENT</div>
+              <div class="v"><span id="ndD">0.0</span><span class="u">mm</span></div>
+              <div class="bar"><i id="ndDb" style="left:0;width:1.5%;background:linear-gradient(90deg,#2a6f8f,#7cc6f0)"></i></div>
+              <div class="sc"><span>0</span><span>50</span><span>100</span></div></div>
+            <div class="m"><div class="k">TILT X</div>
+              <div class="v"><span id="ndT">0.0</span><span class="u">°</span></div>
+              <div class="bar"><span class="mid"></span><i id="ndTb" style="left:50%;width:.6%;background:linear-gradient(90deg,#6b5c8f,#c4a6ff)"></i></div>
+              <div class="sc"><span>−45</span><span>0</span><span>+45</span></div></div>
+            <div class="m"><div class="k">ACCELERATION</div>
+              <div class="v"><span id="ndA">0.00</span><span class="u">mm/s²</span></div>
+              <div class="bar"><i id="ndAb" style="left:0;width:1%;background:linear-gradient(90deg,#1c7a45,#4ade80)"></i></div>
+              <div class="sc"><span>−1</span><span>2</span><span>5</span></div></div>
+          </div>
+        </div></div>
+        <div class="panel"><h4>CELL HARDWARE &amp; LINK</h4><div class="pb">
+          <div class="kv"><span>Grid reference</span><b id="ndGrid">—</b></div>
+          <div class="kv"><span>Instrumentation</span><b id="ndInst">—</b></div>
+          <div class="kv"><span>Reports to</span><b id="ndParent" style="color:#9fd4f2">COMMAND CENTRE</b></div>
+          <div class="kv"><span>LoRa neighbours</span><b id="ndNbr">—</b></div>
+          <div class="kv"><span>Bus path to parent</span><b id="ndHop">1 (direct)</b></div>
+          <div class="kv"><span>Battery · solar</span><b id="ndBatt">—</b></div>
+          <div class="kv"><span>Last packet</span><b id="ndSeen">—</b></div>
+        </div></div>
+      </div>
+      <div class="panel" id="ndChartPanel">
+        <h4><span id="ndChartTitle">CELL TREND · 120-SECOND WINDOW</span>
+          <span class="legend"><span><i id="ndLegDot" style="background:#7cc6f0"></i><span id="ndLegTxt">CELL</span></span>
+          <span><i style="background:#ff4d4d"></i>3.0 THRESHOLD</span></span></h4>
+        <div class="pb"><div class="chartbox" style="height:190px"><canvas class="ch" id="cNode"></canvas></div>
+          </div>
+      </div>
+    </section>
+
+    <section class="view" id="v-control">
+      <div class="vh"><div><h3>Control &amp; thresholds</h3><p>Alert matrix, routing logic and scenario injection</p></div>
+        <button class="vclose">Close</button></div>
+      <div class="grid2">
+        <div class="panel"><h4>ALERT MATRIX</h4><div class="pb">
+          <div class="kv"><span style="color:var(--ok)">NOMINAL</span><b>a ≤ 0.25 mm/s²</b></div>
+          <div class="kv"><span style="color:var(--amber)">WARNING</span><b>a &gt; 0.25 sustained 0.4 s</b></div>
+          <div class="kv"><span style="color:var(--crit)">CRITICAL</span><b>a ≥ 3.00 mm/s² — instant</b></div>
+          <div class="kv"><span>Derivative window</span><b>25 samples · 1.25 s</b></div>
+          <div class="kv"><span>Sampling</span><b>20 Hz</b></div>
+          <div class="kv"><span>Alert latching</span><b>ON — manual re-arm</b></div>
+        </div></div>
+        <div class="panel"><h4>ROUTING</h4><div class="pb">
+          <div class="kv"><span>Node 1 — North Highwall</span><b>→ Route A (Level 1)</b></div>
+          <div class="kv"><span>Node 2 — East Bench</span><b>→ Route B (Level 2)</b></div>
+          <div class="kv"><span>Block condition</span><b>WARNING or above</b></div>
+          <div class="kv"><span>ESP32 actuators</span><b>/api/actuators @ 500 ms</b></div>
+        </div></div>
+      </div>
+      <div class="panel" id="tarpPanel" style="margin-top:13px">
+        <h4><span>SURFACE-NODE EVACUATION ALARM · TARP</span><span class="legend"><span>S1 · S2 → LEVEL 1</span><span>S3 · S4 → LEVEL 2</span><span>M-01 → SITE RELAY</span></span></h4><div class="pb">
+          <div class="grid2" style="gap:14px">
+            <div>
+              <div class="kv"><span style="color:var(--crit)">STAGE 2 · EVACUATE</span><b>CRITICAL · or a ≥ 2.0 mm/s² · or TTF converging</b></div>
+              <div class="kv"><span style="color:var(--amber)">STAGE 1 · ALERT</span><b>WARNING (sustained creep) · restrict access</b></div>
+              <div class="kv"><span style="color:var(--ok)">STAGE 0 · WATCH</span><b>NOMINAL · horns on standby</b></div>
+              <div class="kv"><span>Who decides</span><b>the node itself — no operator action</b></div>
+            </div>
+            <div>
+              <div class="kv"><span>Inputs per node</span><b>own-level node + mesh cells E3–E12</b></div>
+              <div class="kv"><span>Step-down latch</span><b>6 s continuous lower reading · or re-arm</b></div>
+              <div class="kv"><span>Node off air</span><b>sibling covers · both off → M-01 site alarm</b></div>
+              <div class="kv"><span>Room silence</span><b>speaker only — mast horns never silenced</b></div>
+              <div class="kv"><span>Array live state</span><b id="tarpLive">all four nodes on WATCH</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" id="scenarioPanel" style="margin-top:13px">
+        <h4><span>SCENARIO INJECTION</span><span class="legend"><span>ALL FOUR INJECTIONS · ONE CONSOLE</span></span></h4><div class="pb">
+        <div class="sconsole" id="sconsole" role="group" aria-label="Scenario injection">
+          <button class="sc-b" data-trig="node_1|warning" data-sev="warning">
+            <span class="k">N1</span><span class="t"><b>Node 1 · Creep</b><span>E5 · SUB-CRITICAL</span></span></button>
+          <button class="sc-b" data-trig="node_1|critical" data-sev="critical">
+            <span class="k">N1</span><span class="t"><b>Node 1 · Failure</b><span>E5 · a ≥ 3.0 mm/s²</span></span></button>
+          <button class="sc-b" data-trig="node_2|warning" data-sev="warning">
+            <span class="k">N2</span><span class="t"><b>Node 2 · Creep</b><span>E8 · SUB-CRITICAL</span></span></button>
+          <button class="sc-b" data-trig="node_2|critical" data-sev="critical">
+            <span class="k">N2</span><span class="t"><b>Node 2 · Failure</b><span>E8 · a ≥ 3.0 mm/s²</span></span></button>
+        </div>
+        <div class="sc-foot">
+          <button class="btn" id="rearmBtn" style="background:rgba(255,255,255,.06);color:var(--txt);border:1px solid var(--line)">Re-arm system</button>
+          <span class="sc-status" id="scStatus" role="status" aria-live="polite">NO INJECTION ARMED</span>
+        </div>
+      </div></div>
+
+      <div class="panel" style="margin-top:13px"><h4>KEYBOARD SHORTCUTS</h4><div class="pb">
+        <div class="grid2">
+          <div>
+            <div class="kv"><span>Sector overview</span><b>1</b></div>
+            <div class="kv"><span>Telemetry</span><b>2</b></div>
+            <div class="kv"><span>Control &amp; thresholds</span><b>3</b></div>
+            <div class="kv"><span>Muster &amp; log</span><b>4</b></div>
+          </div>
+          <div>
+            <div class="kv"><span>Evacuation map</span><b>5</b></div>
+            <div class="kv"><span>AI prediction</span><b>6</b></div>
+            <div class="kv"><span>Surface / Underground</span><b>S / U</b></div>
+            <div class="kv"><span>Scenario console</span><b>I</b></div>
+            <div class="kv"><span>Previous · next mesh cell</span><b>[ · ]</b></div>
+            <div class="kv"><span>Re-arm · Close overlay</span><b>R · ESC</b></div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="view" id="v-ai">
+      <div class="vh"><div><h3>AI Prediction</h3><p>Time-to-failure forecasting &amp; displacement forecast · model plugs in via <b>/api/ai</b></p></div>
+        <button class="vclose">Close</button></div>
+      <div class="grid2">
+        <div class="panel"><h4>FORECAST MODEL</h4><div class="pb">
+          <div class="kv"><span>Model</span><b id="aiModel">—</b></div>
+          <div class="kv"><span>Status</span><b id="aiStatus" style="color:var(--amber)">—</b></div>
+          <div class="kv"><span>Forecast horizon</span><b id="aiHorizon">—</b></div>
+          <div class="kv"><span>Last trained</span><b id="aiTrain">—</b></div>
+          <div class="kv"><span>Confidence</span><b id="aiConf">—</b></div>
+          <div class="hintbox" id="aiNote">—</div>
+        </div></div>
+        <div class="panel"><h4>PREDICTION FEED</h4><div class="pb"><div class="log" id="aiLog" style="max-height:220px"></div></div></div>
+      </div>
+      <div class="grid2" style="margin-top:13px">
+        <div class="panel"><h4><span>NODE 1 — DISPLACEMENT FORECAST</span><span class="legend" id="aiTag1"></span></h4>
+          <div class="pb">
+            <div class="metrics" style="margin-bottom:12px">
+              <div class="m"><div class="k">TTF · INV. VELOCITY</div><div class="v" id="aiTtf1">—</div></div>
+              <div class="m"><div class="k">RISK SCORE</div><div class="v" id="aiRisk1">—</div></div>
+              <div class="m"><div class="k">100 mm BREACH</div><div class="v" id="aiBreach1">—</div></div>
+            </div>
+            <div class="chartbox" style="height:190px"><canvas class="ch" id="cFc1"></canvas></div>
+          </div></div>
+        <div class="panel"><h4><span>NODE 2 — DISPLACEMENT FORECAST</span><span class="legend" id="aiTag2"></span></h4>
+          <div class="pb">
+            <div class="metrics" style="margin-bottom:12px">
+              <div class="m"><div class="k">TTF · INV. VELOCITY</div><div class="v" id="aiTtf2">—</div></div>
+              <div class="m"><div class="k">RISK SCORE</div><div class="v" id="aiRisk2">—</div></div>
+              <div class="m"><div class="k">100 mm BREACH</div><div class="v" id="aiBreach2">—</div></div>
+            </div>
+            <div class="chartbox" style="height:190px"><canvas class="ch" id="cFc2"></canvas></div>
+          </div></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-records">
+      <div class="vh"><div><h3>Muster &amp; log</h3><p>RFID tag ledger and system event history</p></div>
+        <button class="vclose">Close</button></div>
+      <div class="grid2">
+        <div class="panel"><h4><span>RFID MUSTERING LEDGER</span><span class="legend" id="muHead">—</span></h4>
+          <div class="pb">
+            <div class="metrics" style="margin-bottom:14px">
+              <div class="m"><div class="k">ON SHIFT</div><div class="v" id="cTotal">—</div></div>
+              <div class="m"><div class="k">UNDERGROUND</div><div class="v" id="cUnder" style="color:var(--amber)">—</div></div>
+              <div class="m"><div class="k">MUSTERED</div><div class="v" id="cSafe" style="color:var(--ok)">—</div></div>
+            </div>
+            <table><thead><tr><th>ID</th><th>NAME</th><th>ZONE</th><th style="text-align:right">TIME</th></tr></thead>
+              <tbody id="rfidBody"></tbody></table>
+          </div></div>
+        <div class="panel"><h4>EVENT LOG</h4><div class="pb"><div class="log" id="eventLog"></div></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="v-evacmap">
+      <div class="vh"><div><h3>Advanced Evacuation Map — Coal Mine Network</h3><p id="mapStats">Live Dijkstra routing from the backend · 4 surface entrances · 2 underground levels</p></div>
+        <button class="vclose">Close</button></div>
+      <div class="panel">
+        <h4><span>UNDERGROUND NETWORK · SURFACE → LEVEL 2 · <span class="calc" id="mapCalc">PATH CALCULATION ACTIVE</span></span>
+          <span class="legend">
+            <span><i style="background:#4ade80"></i>OPEN</span>
+            <span><i style="background:#ff4d4d"></i>BLOCKED</span>
+            <span><i style="background:#ffb84d"></i>CREW</span>
+            <span><i style="background:#ff7849"></i>EVACUATING</span>
+            <span><i style="background:#7dffb0"></i>EVAC ROUTE</span>
+            <span><i style="background:#4ade80;border-radius:50%;width:7px;height:7px"></i>MINI HUB · JUNCTION</span>
+            <span><i style="background:#4ade80;height:8px;width:8px"></i>EXIT</span>
+          </span></h4>
+        <div class="pb">
+          <div class="mapbanner" id="mapBanner">Waiting for telemetry…</div>
+          <div class="chartbox" style="height:640px"><canvas class="ch" id="cMap"></canvas></div>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="v-operator" aria-label="Mine operator shift command deck">
+      <div class="vh">
+        <div><h3>Mine Operator · Shift Command HUD</h3>
+          <p>Instant real-time panic/response metrics · hardware telemetry · bus-fault indicators · shift-level hazard status</p></div>
+        <div class="vhr">
+          <div class="rolebar" role="group" aria-label="Role deck">
+            <button class="rb on" data-role="operator" data-deck="operator">OPERATOR</button>
+            <button class="rb" data-role="planner" data-deck="planner">PLANNER / GEOLOGIST</button>
+            <button class="rb" data-role="regulator" data-deck="regulator">DGMS REGULATOR</button>
+          </div>
+          <button class="vclose">Close</button>
+        </div>
+      </div>
+
+      <div class="deck">
+<nav class="dtabs" data-deck="operator" role="tablist" aria-label="Operator deck sections">
+  <button type="button" class="dtab on" data-tab="shift" role="tab" aria-selected="true">SHIFT<i>HUD · sync pulse · safety index</i></button>
+  <button type="button" class="dtab" data-tab="mesh" role="tab" aria-selected="false">MESH<i>double ring · evac buses · surface mesh</i></button>
+  <button type="button" class="dtab" data-tab="strata" role="tab" aria-selected="false">STRATA<i>tilt dials · sparklines · PPV</i></button>
+  <button type="button" class="dtab" data-tab="escalate" role="tab" aria-selected="false">ESCALATE<i>triage · EAP · broadcast</i></button>
+  <button type="button" class="dtab" data-tab="blackbox" role="tab" aria-selected="false">BLACKBOX<i>SD flight recorder · cloud outbox · drills</i></button>
+</nav>
+        <div class="drow r31" data-tab="shift">
+          <div class="hud">
+            <div class="hd"><i id="opShiftDot"></i>ACTIVE SHIFT PROFILE</div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px">
+              <div>
+                <div class="num" style="font-size:15px;font-weight:650" id="opShiftId">Shift-I</div>
+                <div class="sub" id="opShiftWin" style="margin-top:4px">06:00 – 14:00 · Surface &amp; UG combined</div>
+              </div>
+              <div style="text-align:right">
+                <div class="num" style="font-size:22px" id="opClock">--:--:--</div>
+                <div class="sub" id="opShiftLeft">— left in shift</div>
+              </div>
+            </div>
+            <div class="shiftbar"><i id="opShiftFill" style="width:0%"></i></div>
+            <div class="kv" style="margin-top:14px"><span>Colliery Manager</span>
+              <b id="opMgr" style="color:var(--ok)">A. K. MAHATO · ON DUTY</b></div>
+            <div class="kv"><span>Overman / Mining Sirdar</span><b id="opOv">— </b></div>
+            <div class="kv"><span>Men underground / total on shift</span><b id="opMen">—</b></div>
+            <div class="kv"><span>Depillaring panel on air</span><b id="opPanel">P-3 L1 · BORD &amp; PILLAR</b></div>
+          </div>
+
+          <div class="hud">
+            <div class="hd"><i id="opSyncDot"></i>EDGE MINI-HUB SYNC PULSE</div>
+            <div class="syncrow">
+              <span class="syncpulse" id="opPulse"></span>
+              <span class="big" id="opLat">45<small>ms</small></span>
+              <span class="sub" id="opSyncTxt">S1–S4 → M-01 → CONTROL ROOM · NOMINAL</span>
+            </div>
+            <canvas id="opLatSpark" style="display:block;width:100%;height:34px;margin-top:8px"></canvas>
+            <div class="kv" style="margin-top:6px"><span>Offline buffer</span><b id="opBuf">0 % · 0 PACKETS</b></div>
+            <div class="bufbar"><i id="opBufBar"></i></div>
+            <div class="kv"><span>Central node M-01 (ESP32 + SX1278)</span><b id="opGw" style="color:var(--ok)">ONLINE · 433 MHz</b></div>
+            <div class="kv"><span>Last flush to cloud</span><b id="opFlush">—</b></div>
+            <div class="kv"><span>Underground blackbox (MicroSD · VSPI)</span><b id="opBbx" style="color:var(--ok)">ACTIVE · chunk_0042</b></div>
+            <div class="kv"><span>Cloud outbox (SQLite → HTTPS)</span><b id="opCloud" style="color:var(--ok)">100% SYNCED</b></div>
+          </div>
+
+          <div class="safety ok" id="opSafety">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+              <div>
+                <div style="font-size:9px;letter-spacing:.2em;color:var(--faint);margin-bottom:6px">
+                  GLOBAL SAFETY STATUS · ACTIVE DEPILLARING PANEL P-3</div>
+                <div class="st" id="opSafSt">GREEN · PANEL STABLE</div>
+              </div>
+              <div style="text-align:right">
+                <div class="num" style="font-size:26px" id="opSafScore">92</div>
+                <div class="sub">panel stability index</div>
+              </div>
+            </div>
+            <div class="tx" id="opSafTx">All 4 surface mesh nodes within tilt &lt; 5 mm/m and PPV &lt; 2.5 mm/s; ring, buzzers and evacuation lights healthy. No statutory breach.</div>
+            <div class="bar"><span></span><span></span><span></span></div>
+            <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+              <span class="chip ok" id="opChTilt">TILT 2.1 / 5 mm/m</span>
+              <span class="chip ok" id="opChPpv">PPV 0.9 / 2.5 mm/s</span>
+              <span class="chip ok" id="opChMesh">MESH 4/4 · RING OK</span>
+              <span class="chip ok" id="opChResp">RESPONSE SLACK 0</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="drow r21" data-tab="blackbox">
+          <div class="panel" id="bbxCard" aria-label="Underground blackbox and cloud sync">
+            <h4><span>UNDERGROUND BLACKBOX &amp; CLOUD SYNC · LIVE</span>
+              <span class="legend">
+                <span><i id="bbxDot" style="background:var(--ok)"></i><b id="bbxDotTx">PIPELINE ACTIVE</b></span>
+              </span></h4>
+            <div class="pb">
+              <div class="bbx-chips">
+                <div class="bbx-chip ok" id="bbxChip" role="status" aria-live="polite"><i class="pulse"></i><span id="bbxChipTx">BLACKBOX: ACTIVE (chunk_0042 · 3,712 MB free)</span></div>
+                <div class="bbx-chip ok" id="cldChip" role="status" aria-live="polite"><i class="sq"></i><span id="cldChipTx">CLOUD: 100% SYNCED</span></div>
+              </div>
+              <div class="bbx-pipe" id="bbxPipe" aria-label="Seven-step blackbox pipeline">
+                <span data-step="1">1 · SENSORS 2 Hz</span>
+                <span data-step="2">2 · CORE 1 STAMP</span>
+                <span data-step="3">3 · CORE 0 → SD</span>
+                <span data-step="4">4 · OUTBOX</span>
+                <span data-step="5">5 · GZIP + HMAC</span>
+                <span data-step="6">6 · CLOUD 200 OK</span>
+                <span data-step="7">7 · ACK_DELETE</span>
+              </div>
+              <div class="grid2" style="gap:0 18px;margin-top:6px">
+                <div>
+                  <div class="kv"><span>Active chunk · Core 1 stamp</span><b id="bbxChunk">chunk_0042 · row 450 / 1000</b></div>
+                  <div class="kv"><span>SD chunks awaiting cloud ACK</span><b id="bbxRetained">0 files · 0 KB</b></div>
+                  <div class="kv"><span>Outbox (SQLite cloud_outbox)</span><b id="bbxOutbox">0 PENDING · 41,354 SENT</b></div>
+                </div>
+                <div>
+                  <div class="kv"><span>Last upload</span><b id="bbxUpload">—</b></div>
+                  <div class="kv"><span>Last ACK_DELETE</span><b id="bbxAck">—</b></div>
+                  <div class="kv"><span>USB serial · hub → laptop</span><b id="bbxUsb" style="color:var(--ok)">LINKED · 115200</b></div>
+                </div>
+              </div>
+              <div class="bbx-log" id="bbxLog" aria-live="off"></div>
+            </div>
+          </div>
+
+          <div class="panel" id="bbxDrillPanel">
+            <h4><span>BLACKBOX &amp; CLOUD SYNC · DISASTER DRILLS</span></h4><div class="pb">
+            <div class="sconsole stack" id="bbxDrills" role="group" aria-label="Blackbox and cloud disaster drills">
+              <button class="sc-b" type="button" data-drill="internet" data-sev="drill" aria-pressed="false">
+                <span class="k">NET</span><span class="t"><b>Mine internet down</b><span>FIBRE CUT / 4G OUTAGE · OUTBOX HOLDS · NO DELETES</span></span></button>
+              <button class="sc-b" type="button" data-drill="usb" data-sev="drill" aria-pressed="false">
+                <span class="k">USB</span><span class="t"><b>Rockfall cuts the cable</b><span>SERIAL SEVERED · HUB KEEPS WRITING SD</span></span></button>
+              <button class="sc-b" type="button" data-drill="sd" data-sev="drill" aria-pressed="false">
+                <span class="k">SD</span><span class="t"><b>MicroSD pulled</b><span>BLACKBOX FAULT / NO SD · RAM RING BUFFER</span></span></button>
+              <button class="sc-b" type="button" data-drill="power" data-sev="drill" aria-pressed="false">
+                <span class="k">PWR</span><span class="t"><b>Sudden power loss</b><span>BROWNOUT ISR · LAST SECTOR COMMITTED · ≤5 s</span></span></button>
+              <button class="sc-b" type="button" data-drill="fifo" data-sev="drill" aria-pressed="false">
+                <span class="k">95%</span><span class="t"><b>Month-long isolation</b><span>SD 95 % FULL · EMERGENCY CIRCULAR FIFO</span></span></button>
+            </div>
+            <div class="sc-foot">
+              <button class="btn" id="bbxRestoreBtn" type="button" style="background:rgba(255,255,255,.06);color:var(--txt);border:1px solid var(--line)">Restore all links</button>
+              <span class="sc-status" id="bbxDrillStatus" role="status" aria-live="polite">ALL LINKS HEALTHY</span>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="drow" data-tab="blackbox">
+          <div class="panel" id="bbxConsole">
+            <h4><span>OFFLINE OUTBOX CONSOLE &amp; DRILL TOOLS</span><span class="legend"><span class="chip ok" id="bbxChunksChip">0 CHUNKS PENDING</span></span></h4>
+            <div class="pb">
+              <div class="bbx-console">
+                <div class="bbx-cell">
+                  <div class="bbx-ct">CLOUD OUTBOX QUEUE</div>
+                  <div class="bbx-big"><b id="bbxQueueN">0</b><span>ROWS PENDING</span></div>
+                  <div class="bbx-bar"><i id="bbxQueueBar"></i></div>
+                  <div class="bbx-cap" id="bbxQueueCap">All chunks synced · SD card nominal</div>
+                  <button class="btn sync" id="bbxSync" type="button">⟳ &nbsp;FORCE CLOUD SYNC</button>
+                  <button class="btn ghost" id="bbxDumpBtn" type="button">⬇ &nbsp;DUMP BLACKBOX LOG (CSV)</button>
+                  <button class="btn ghost" id="bbxRearmBtn" type="button">↺ &nbsp;SYSTEM RE-ARM / CLEAR BUFFER</button>
+                </div>
+                <div class="bbx-cell">
+                  <div class="bbx-ct">MICROSD BLACKBOX · VSPI BUS</div>
+                  <div class="kv"><span>Status</span><b id="bbxSdStatus">RECORDING</b></div>
+                  <div class="kv"><span>Current chunk</span><b id="bbxSdChunk">chunk_0042</b></div>
+                  <div class="kv"><span>Rows in chunk</span><b id="bbxSdRows">450 / 1000</b></div>
+                  <div class="kv"><span>Total chunks sealed</span><b id="bbxSdSealed">41</b></div>
+                  <div class="kv"><span>SD card usage</span><b id="bbxSdUsage">—</b></div>
+                  <div class="kv"><span>Core 1 → Core 0 queue</span><b id="bbxSdQueue">HEALTHY · 24-byte records</b></div>
+                </div>
+                <div class="bbx-cell">
+                  <div class="bbx-ct">STATELESS RECOVERY PIPELINE</div>
+                  <ol class="bbx-steps" id="bbxSteps">
+                    <li id="bbxRs1"><span>① Cloud latest_id</span><b>—</b></li>
+                    <li id="bbxRs2"><span>② SD chunks present</span><b>—</b></li>
+                    <li id="bbxRs3"><span>③ Pull oldest un-synced</span><b>—</b></li>
+                    <li id="bbxRs4"><span>④ Upload → HTTP 200</span><b>—</b></li>
+                    <li id="bbxRs5"><span>⑤ ACK_DELETE issued</span><b>—</b></li>
+                  </ol>
+                  <div class="bbx-ssot" id="bbxSsot"><span>SURFACE LAPTOP STATE</span><b id="bbxSsotTx">STATELESS · CLOUD + SD = SSOT</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="drow r21 d-feature">
+          <div class="panel" data-tab="mesh" id="opTopoPanel">
+            <h4><span>NETWORK TOPOLOGY · SURFACE 433 MHz MESH · UNDERGROUND DOUBLE RING M-01 → MH-1 → MH-2 → M-01 · EVAC BUSES</span>
+              <span class="legend">
+                <span><i style="background:#ffb648"></i>DOUBLE RING (PRIMARY · SECONDARY)</span>
+                <span><i style="background:#ffb648"></i>EVAC BUS · MH → JB → JB → EOL</span>
+                <span><i style="background:#4ade80"></i>EVAC LIGHTS (JB) · BUZZERS (MH)</span>
+                <span><i style="background:#ff4d4d"></i>CUT / ISOLATED</span>
+                <span><i style="background:#7cc6f0"></i>SURFACE NODES S1–S4 (WIRELESS) · MAIN HUB M-01</span>
+              </span></h4>
+            <div class="pb">
+              <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:11px">
+                <div class="seg" role="group" aria-label="Level filter">
+                  <button class="on" data-lvlf="all">ALL LEVELS</button>
+                  <button data-lvlf="l1">LEVEL 1</button>
+                  <button data-lvlf="l2">LEVEL 2</button>
+                </div>
+                <div class="seg" role="group" aria-label="Bus display">
+                  <button class="on" data-busf="both">RING + BUSES</button>
+                  <button data-busf="ring">RING</button>
+                  <button data-busf="bus">BUSES</button>
+                </div>
+                <span style="flex:1"></span>
+                <select class="selx" id="opFailSel" aria-label="Inject device failure"></select>
+                <button class="btnx" id="opFailBtn" style="padding:8px 12px">FAIL DEVICE</button>
+                <select class="selx" id="opCutSel" aria-label="Inject ring or bus segment cut"></select>
+                <button class="btnx" id="opCutBtn" style="padding:8px 12px">CUT SEGMENT</button>
+                <button class="btnx" id="opRestoreBtn" style="padding:8px 12px">RESTORE ALL</button>
+              </div>
+              <div class="topowrap" id="opTopoWrap">
+                <canvas id="opTopo" role="img"
+                  aria-label="Schematic of the underground double ring M-01 to MH-1 to MH-2 and back to M-01, one evacuation-light bus with two junction boxes per mini hub, buzzers at the mini hubs, and the independent four-node wireless surface mesh"></canvas>
+                <div class="flyout" id="opFly"></div>
+                <div class="canvasnote" data-canvas="opTopo" style="position:absolute;left:14px;bottom:12px;right:14px;z-index:5;padding:9px 11px;border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;line-height:1.5;letter-spacing:.02em;color:#cfd8e3;background:rgba(12,16,22,.92);border:1px solid rgba(124,198,240,.35);opacity:1;transition:opacity .4s"><b>RENDERER STARTING…</b> if this line stays on screen, this browser is not letting the map draw. Open this file in its own tab, or press <b>RENDERER CHECK</b> in the deck for the reason.</div>
+
+              </div>
+              <div class="topolegend static" style="flex-wrap:wrap;padding:10px 12px 0">
+                  <span class="topotag" id="opTopoTag" style="position:static;margin-left:auto">RING HEALTHY · 2/2 MINI HUBS · 4/4 JUNCTIONS · SURFACE MESH 4/4</span>
+                  <span><i style="border-color:#ffb648"></i>DOUBLE RING · M-01 → MH-1 → MH-2 → M-01 (PRIMARY ↻ · SECONDARY ↺)</span>
+                  <span><i style="border-color:#ffb648"></i>EVAC BUS · MH → JB → JB → EOL 120 Ω</span>
+                  <span><i style="border-color:#7cc6f0"></i>SURFACE MESH · S1–S4 → M-01 · 433 MHz</span>
+                  <span><i style="border-color:#ff4d4d"></i>CUT / NO-LINK / ISOLATED</span>
+                  <span>HOVER DEVICE · STATUS</span>
+                </div>
+            </div>
+          </div>
+
+          <div class="deck" data-tab="strata">
+            <div class="panel">
+              <h4><span>DYNAMIC TILT DIALS · <span id="opDialNode">S2</span></span>
+                <span class="legend"><span><i style="background:#ff4d4d"></i>&gt; 5 mm/m BREACH</span></span></h4>
+              <div class="pb">
+                <div class="dials">
+                  <div class="dial"><canvas id="opDialPitch" role="img" aria-label="Pitch tilt dial"></canvas>
+                    <div class="cap">PITCH · <span id="opPitchV">0.0</span> mm/m</div></div>
+                  <div class="dial"><canvas id="opDialRoll" role="img" aria-label="Roll tilt dial"></canvas>
+                    <div class="cap">ROLL · <span id="opRollV">0.0</span> mm/m</div></div>
+                </div>
+                <div class="kv" style="margin-top:6px"><span>Rate of change</span><b id="opTiltRate">+0.00 mm/m·min</b></div>
+                <div class="kv"><span>Statutory limit (DGMS T&amp;S)</span><b>5.00 mm/m</b></div>
+                <div class="kv"><span>Breach margin</span><b id="opTiltMargin">4.4 mm/m</b></div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <h4><span>DISPLACEMENT SPARKLINES · 60-SECOND ROLLING STRETCH RATE</span>
+                <span class="legend"><span>ADJACENT MESH PAIRS</span></span></h4>
+              <div class="pb">
+                <div class="diagrid" id="opSparkGrid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="drow r21" data-tab="strata">
+          <div class="panel">
+            <h4><span>VIBRATION (PPV) MONITOR · LIVE WAVEFORM</span>
+              <span class="legend">
+                <span><i style="background:#7cc6f0"></i>PEAK PARTICLE VELOCITY mm/s</span>
+                <span><i style="background:#ff4d4d"></i>2.5 mm/s ACTION LEVEL</span>
+              </span></h4>
+            <div class="pb">
+              <div class="ppvwrap"><canvas id="opPpv" role="img" aria-label="Live peak particle velocity waveform"></canvas></div>
+              <div style="display:flex;gap:10px;align-items:center;margin-top:11px;flex-wrap:wrap">
+                <span class="chip crit" id="opPpvPeak">PEAK 0.00 mm/s</span>
+                <span class="chip" id="opPpvRms">RMS 0.00 mm/s</span>
+                <span class="chip" id="opPpvDom">DOM FREQ 0.0 Hz</span>
+                <span class="chip violet" id="opPpvClass">CLASSIFIED: QUIET</span>
+                <span style="flex:1"></span>
+                <button class="btnx" id="opPpvBurst" style="padding:8px 12px">INJECT BLAST SIGNATURE</button>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <h4><span>AUTO-TAGGED SPIKE LOG</span><span class="legend"><span id="opPpvCount">0 EVENTS</span></span></h4>
+            <div class="pb">
+              <div class="feed" id="opPpvFeed"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="drow r31" data-tab="escalate">
+          <div class="panel" id="opTriagePanel">
+            <h4><span>ALARM TRIAGE · PRIORITISED</span><span class="legend"><span id="opTriageN">0 OPEN</span></span></h4>
+            <div class="pb">
+              <div id="opTriageList"></div>
+            </div>
+          </div>
+
+          <div class="panel" id="opEapPanel">
+            <h4><span>EMERGENCY ACTION PLAN (EAP)</span><span class="legend"><span id="opEapState">STANDBY</span></span></h4>
+            <div class="pb">
+              <div class="field" style="margin-top:0">
+                <label for="opEapSeam">AFFECTED SEAM / LEVEL</label>
+                <select id="opEapSeam">
+                  <option value="L1">Level 1 · RL +200 · Bord &amp; Pillar panel P-3</option>
+                  <option value="L2">Level 2 · RL +186 · Conveyor drift</option>
+                  <option value="ALL" selected>Both levels · shafts &amp; transport roads</option>
+                </select>
+              </div>
+              <div style="margin-top:13px">
+                <div class="swipe" id="opEapSwipe" role="slider" tabindex="0" aria-label="Two-step EAP activation slider"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <span class="track"></span>
+                  <span class="fillTxt" id="opEapFill">STEP 1 · DRAG TO ARM</span>
+                  <span class="knob" id="opEapKnob">ARM ▸</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:11px;flex-wrap:wrap">
+                <span class="chip" id="opEapStage">STAGE 0 / 2 · DISARMED</span>
+                <span class="chip" id="opEapHoot">HOOTERS IDLE</span>
+                <span class="chip" id="opEapStrobe">STROBES IDLE</span>
+              </div>
+              <div style="margin-top:12px;display:flex;gap:9px">
+                <button class="btnx" id="opEapAbort" style="flex:1">ABORT / RE-ARM</button>
+                <button class="btnx blue" id="opEapDrill" style="flex:1">SILENT DRILL (NO HARDWARE)</button>
+              </div>
+              <div class="hintbox" id="opEapLog"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h4><span>MASS SMS / APP BROADCAST</span><span class="legend"><span id="opSmsState">READY</span></span></h4>
+            <div class="pb">
+              <div id="opSmsTpl" style="display:flex;flex-direction:column;gap:7px"></div>
+              <div style="margin-top:10px;font-size:9px;letter-spacing:.16em;color:var(--faint)">RECIPIENTS</div>
+              <div class="lay" id="opSmsRcp" style="margin-top:7px"></div>
+              <div style="display:flex;gap:9px;margin-top:12px;align-items:center">
+                <button class="btnx pri" id="opSmsSend" style="flex:1">DISPATCH BROADCAST</button>
+                <span class="chip" id="opSmsCnt">0 / 0 SEL</span>
+              </div>
+              <div class="hintbox" id="opSmsOut"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="v-planner" aria-label="Mine planner and geologist deck">
+      <div class="vh">
+        <div><h3>Mine Planner / Geologist · Strata Intelligence Deck</h3>
+          <p>GIS superimposition · subsidence trough modelling · AI/ML time-to-failure forecasting · statutory export</p></div>
+        <div class="vhr">
+          <div class="rolebar" role="group" aria-label="Role deck">
+            <button class="rb" data-role="operator" data-deck="operator">OPERATOR</button>
+            <button class="rb on" data-role="planner" data-deck="planner">PLANNER / GEOLOGIST</button>
+            <button class="rb" data-role="regulator" data-deck="regulator">DGMS REGULATOR</button>
+          </div>
+          <button class="vclose">Close</button>
+        </div>
+      </div>
+
+      <div class="deck">
+<nav class="dtabs" data-deck="planner" role="tablist" aria-label="Planner deck sections">
+  <button type="button" class="dtab on" data-tab="gis" role="tab" aria-selected="true">GIS &amp; LAYERS<i>surface / underground superimposition</i></button>
+  <button type="button" class="dtab" data-tab="model" role="tab" aria-selected="false">STRATA MODEL<i>RMR · method · borehole profiler</i></button>
+  <button type="button" class="dtab" data-tab="predict" role="tab" aria-selected="false">PREDICTION<i>TTF · clustering · velocity</i></button>
+  <button type="button" class="dtab" data-tab="forensics" role="tab" aria-selected="false">FORENSICS &amp; EXPORT<i>time-lapse · DGMS Form 1-A</i></button>
+</nav>
+        <div class="kpis k6">
+          <div class="kpi blue"><div class="l">PREDICTED Smax</div>
+            <div class="v" id="plK1">—<small>mm</small></div><div class="d" id="plK1d">trough centre, panel P-3</div></div>
+          <div class="kpi warn"><div class="l">TIME TO FAILURE</div>
+            <div class="v" id="plK2">—<small>days</small></div><div class="d" id="plK2d">inverse-velocity asymptote</div></div>
+          <div class="kpi violet"><div class="l">RMR · BULK PANEL</div>
+            <div class="v" id="plK3">—</div><div class="d" id="plK3d">calibrated this session</div></div>
+          <div class="kpi"><div class="l">EXTRACTION BASELINE</div>
+            <div class="v" id="plK4" style="font-size:14px">—</div><div class="d" id="plK4d">active predictive model</div></div>
+          <div class="kpi"><div class="l">TROUGH FOOTPRINT</div>
+            <div class="v" id="plK5">—<small>ha</small></div><div class="d" id="plK5d">&gt; 10 mm depression contour</div></div>
+          <div class="kpi crit"><div class="l">CRACK VECTORS</div>
+            <div class="v" id="plK6">—</div><div class="d" id="plK6d">predicted surface tensile zones</div></div>
+        </div>
+
+        <div class="drow r21 d-feature">
+          <div class="panel" data-tab="gis">
+            <h4><span>GIS SURFACE-TO-UNDERGROUND SUPERIMPOSITION · SURVEY OF INDIA GRID</span>
+              <span class="legend">
+                <span><i style="background:#4ade80"></i>PILLARS</span>
+                <span><i style="background:#ff4d4d"></i>GOAF EDGE</span>
+                <span><i style="background:#c4a6ff"></i>TENSION CRACK</span>
+                <span><i style="background:#e8d76a"></i>VILLAGE</span>
+              </span></h4>
+            <div class="pb">
+              <div class="giswrap" id="plMapWrap">
+                <canvas id="plMap" role="img"
+                  aria-label="Overlay map: surface topography, villages, high tension lines and forest boundary superimposed on underground pillars, barrier pillar and goaf edge, with a subsidence trough heatmap and tension crack vectors"></canvas>
+                <div class="gisruler" id="plGrid">GRID 23°41'N · 86°12'E · 1:5000</div>
+                <div class="canvasnote" data-canvas="plMap" style="position:absolute;left:14px;bottom:12px;right:14px;z-index:5;padding:9px 11px;border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;line-height:1.5;letter-spacing:.02em;color:#cfd8e3;background:rgba(12,16,22,.92);border:1px solid rgba(124,198,240,.35);opacity:1;transition:opacity .4s"><b>RENDERER STARTING…</b> if this line stays on screen, this browser is not letting the map draw. Open this file in its own tab, or press <b>RENDERER CHECK</b> in the deck for the reason.</div>
+                <div class="gisreadout" id="plReadout">MOVE POINTER FOR BOREHOLE READOUT</div>
+                <div class="heatlegend">
+                  <div class="t">CUMULATIVE SURFACE DEPRESSION (mm) · AI MESH INTERPOLATION</div>
+                  <div class="grad"></div>
+                  <div class="sc"><span id="plHeat0">0</span><span id="plHeat1">50</span><span id="plHeat2">100</span><span id="plHeat3">150</span><span id="plHeat4">200+</span></div>
+                </div>
+              </div>
+              <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:11px">
+                <div class="seg blue" role="group" aria-label="Time window">
+                  <button data-win="3">3 MONTHS</button>
+                  <button data-win="6">6 MONTHS</button>
+                  <button class="on" data-win="12">12 MONTHS</button>
+                </div>
+                <span class="chip violet" id="plMapEpoch">EPOCH 2026-09-17</span>
+                <span class="chip" id="plMapZoom">ZOOM 1.00× · DRAG TO PAN · WHEEL TO ZOOM</span>
+                <span style="flex:1"></span>
+                <button class="btnx" id="plMapReset" style="padding:8px 12px">RESET VIEW</button>
+                  <button class="btnx" id="plMapZoomIn" aria-label="Zoom in">ZOOM +</button>
+                  <button class="btnx" id="plMapZoomOut" aria-label="Zoom out">ZOOM −</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="deck">
+            <div class="panel" data-tab="gis">
+              <h4><span>LAYER CONTROLS</span><span class="legend"><span id="plLayN">layers</span></span></h4>
+              <div class="pb">
+                <div class="lay" id="plLayers"></div>
+                <div style="display:flex;gap:8px;margin-top:11px">
+                  <button class="btnx" id="plLayAll" style="flex:1">ALL ON</button>
+                  <button class="btnx" id="plLayUg" style="flex:1">SURFACE ONLY</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel" data-tab="model" id="plStrataPanel">
+              <h4><span>STRATA MECHANICS &amp; GEO-MINING CONTEXT</span><span class="legend"><span id="plModelTag">MODEL v4.2</span></span></h4>
+              <div class="pb">
+                <div style="display:flex;justify-content:space-between;align-items:baseline">
+                  <span style="font-size:9px;letter-spacing:.18em;color:var(--faint)">RMR CALIBRATOR</span>
+                  <span class="chip" id="plRmrClass">FAIR · CLASS III</span>
+                </div>
+                <input type="range" id="plRmr" min="15" max="90" value="44" step="1"
+                       aria-label="Rock mass rating" style="margin-top:8px">
+                <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:var(--faint)">
+                  <span>&lt; 40 POOR</span><span>40–50 FAIR</span><span>50–60 GOOD</span><span>&gt; 60 V. GOOD</span>
+                </div>
+                <div class="kv" style="margin-top:12px"><span>Rock mass rating (live)</span><b id="plRmrV">44</b></div>
+                <div class="kv"><span>Failure probability threshold (AI)</span><b id="plFailTh" style="color:var(--amber-2)">62 %</b></div>
+                <div class="kv"><span>Critical subsidence velocity</span><b id="plCritV">12.0 mm/day</b></div>
+                <div class="kv"><span>Trough width factor</span><b id="plTwf">0.78</b></div>
+                <div class="kv"><span>Predicted max subsidence Smax</span><b id="plSmax">— mm</b></div>
+
+                <div style="margin-top:15px;font-size:9px;letter-spacing:.18em;color:var(--faint)">MINING METHOD · PREDICTIVE BASELINE</div>
+                <div class="seg" id="plMethod" role="group" aria-label="Mining method" style="margin-top:8px;width:100%">
+                  <button class="on" data-m="caving" style="flex:1">DEPILLARING WITH CAVING</button>
+                  <button data-m="stowing" style="flex:1">SAND STOWING</button>
+                </div>
+
+                <div style="margin-top:15px;font-size:9px;letter-spacing:.18em;color:var(--faint)">BOREHOLE SEAM PROFILER</div>
+                <div class="field" style="margin-top:8px">
+                  <label for="plOb">OVERBURDEN DEPTH</label>
+                  <select id="plOb">
+                    <option value="60">60 m · shallow cover</option>
+                    <option value="120" selected>120 m · typical</option>
+                    <option value="180">180 m · deep cover</option>
+                    <option value="240">240 m · very deep cover</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="plEh">EXTRACTION HEIGHT</label>
+                  <select id="plEh">
+                    <option value="2.4">2.4 m</option>
+                    <option value="3.0" selected>3.0 m</option>
+                    <option value="3.6">3.6 m</option>
+                    <option value="4.2">4.2 m</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="plStrata">DOMINANT STRATA</label>
+                  <select id="plStrata">
+                    <option value="sandstone" selected>Sandstone (massive · strong)</option>
+                    <option value="shale">Shale (laminated · weak)</option>
+                    <option value="inter">Interbedded sandstone / shale</option>
+                  </select>
+                </div>
+                <div class="bh" id="plBhCol" style="margin-top:13px"></div>
+                <div class="kv" style="margin-top:10px"><span>Subsidence factor (a)</span><b id="plSf">0.62</b></div>
+                <div class="kv"><span>Angle of draw</span><b id="plDraw">31.5°</b></div>
+                <div class="kv"><span>Influence radius on surface</span><b id="plInfl">— m</b></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="drow r2" data-tab="predict">
+          <div class="panel">
+            <h4><span>TIME-TO-FAILURE (TTF) PROJECTION · ACTUAL vs AI ASYMPTOTE</span>
+              <span class="legend"><span><i style="background:#7cc6f0"></i>MEASURED VELOCITY</span>
+              <span><i style="background:#ff9a3c"></i>AI FAILURE CURVE</span></span></h4>
+            <div class="pb">
+              <div class="metrics" style="margin-bottom:11px">
+                <div class="m"><div class="k">TTF (MEDIAN)</div><div class="v" id="plTtf">—<span class="u">d</span></div></div>
+                <div class="m"><div class="k">CONFIDENCE BAND</div><div class="v" id="plTtfCi" style="font-size:14px">—</div></div>
+                <div class="m"><div class="k">FAILURE PROBABILITY</div><div class="v" id="plTtfP" style="font-size:14px">—</div></div>
+              </div>
+              <div class="chartbox" style="height:230px"><canvas class="ch" id="plTtfChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h4><span>ANOMALY CLUSTERING · MICRO-VIBRATION vs TILT</span>
+              <span class="legend"><span><i style="background:#7cc6f0"></i>NORMAL SETTLING</span>
+              <span><i style="background:#ff4d4d"></i>FAILURE PRECURSOR</span></span></h4>
+            <div class="pb">
+              <div class="metrics" style="margin-bottom:11px">
+                <div class="m"><div class="k">CLUSTERS (k-means k=2)</div><div class="v" id="plClN">—</div></div>
+                <div class="m"><div class="k">PRECURSOR SHARE</div><div class="v" id="plClShare" style="font-size:14px">—</div></div>
+                <div class="m"><div class="k">SILHOUETTE</div><div class="v" id="plClSil" style="font-size:14px">—</div></div>
+              </div>
+              <div class="chartbox" style="height:230px"><canvas class="ch" id="plScatter"></canvas></div>
+              <div style="display:flex;gap:9px;margin-top:11px;flex-wrap:wrap;align-items:center">
+                <button class="btnx blue" id="plClusterBtn">RE-RUN CLUSTERING</button>
+                <span class="chip" id="plClusterState">MODEL IDLE</span>
+                <span class="chip violet" id="plClusterIter">ITER 0</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="drow r21">
+          <div class="panel" data-tab="predict">
+            <h4><span>SUBSIDENCE VELOCITY · VERTICAL &amp; HORIZONTAL MOVEMENT</span>
+              <span class="legend"><span><i style="background:#7cc6f0"></i>VERTICAL mm/day</span>
+              <span><i style="background:#c4a6ff"></i>HORIZONTAL mm/day</span></span></h4>
+            <div class="pb">
+              <div style="display:flex;gap:9px;margin-bottom:11px;flex-wrap:wrap;align-items:center">
+                <div class="seg blue" id="plVelSeg" role="group" aria-label="Averaging window">
+                  <button class="on" data-v="d">DAILY</button><button data-v="w">WEEKLY</button><button data-v="m">MONTHLY</button>
+                </div>
+                <span class="chip" id="plVelPeak">PEAK — mm/day</span>
+                <span class="chip" id="plVelTrend">TREND —</span>
+              </div>
+              <div class="chartbox" style="height:250px"><canvas class="ch" id="plVelChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="panel" data-tab="forensics">
+            <h4><span>HISTORICAL FORENSICS &amp; STATUTORY EXPORT</span>
+              <span class="legend"><span id="plScrubTag">LIVE</span></span></h4>
+            <div class="pb">
+              <div style="display:flex;justify-content:space-between;align-items:baseline">
+                <span style="font-size:9px;letter-spacing:.18em;color:var(--faint)">DEFORMATION TIME-LAPSE SCRUBBER</span>
+                <span class="num" id="plScrubDate" style="font-size:13px">2026-09-17</span>
+              </div>
+              <input type="range" id="plScrub" min="0" max="360" value="0" step="1"
+                     aria-label="Time-lapse scrubber over the past 12 months" style="margin-top:9px">
+              <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:8.5px;color:var(--faint)">
+                <span>−12 MONTHS</span><span>−6</span><span>−3</span><span>NOW</span>
+              </div>
+              <div style="display:flex;gap:9px;margin-top:11px;align-items:center;flex-wrap:wrap">
+                <button class="btnx" id="plScrubPlay" style="flex:0 0 auto">▶ PLAYBACK</button>
+                <span class="chip" id="plScrubState">PAUSED · T+0 d</span>
+                <span class="chip violet" id="plScrubDepth">TROUGH DEPTH — mm</span>
+              </div>
+              <div class="chartbox" style="height:130px;margin-top:12px">
+                <canvas class="ch" id="plProf" role="img" aria-label="Trough cross-section profile at the scrubbed epoch"></canvas>
+              </div>
+              <div style="font-size:9px;letter-spacing:.16em;color:var(--faint);margin-top:14px">
+                STRATA MONITORING PLAN (SMP) PACK · DGMS FORM 1-A</div>
+              <div class="lay" id="plSmpOpts" style="margin-top:8px"></div>
+              <div style="display:flex;gap:9px;margin-top:11px">
+                <button class="btnx pri" id="plSmpBtn" style="flex:1">GENERATE FORM 1-A PDF</button>
+                <button class="btnx" id="plSmpPreview" style="flex:0 0 auto">PREVIEW</button>
+              </div>
+              <div class="hintbox" id="plSmpOut"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="v-regulator" aria-label="Regulator and DGMS officer deck">
+      <div class="vh">
+        <div><h3>Regulator / DGMS Officer · Compliance &amp; Audit Deck</h3>
+          <p>Multi-mine safety auditing · tamper-proof incident ledger · statutory response analytics · system uptime</p></div>
+        <div class="vhr">
+          <div class="rolebar" role="group" aria-label="Role deck">
+            <button class="rb" data-role="operator" data-deck="operator">OPERATOR</button>
+            <button class="rb" data-role="planner" data-deck="planner">PLANNER / GEOLOGIST</button>
+            <button class="rb on" data-role="regulator" data-deck="regulator">DGMS REGULATOR</button>
+          </div>
+          <button class="vclose">Close</button>
+        </div>
+      </div>
+
+      <div class="deck">
+<nav class="dtabs" data-deck="regulator" role="tablist" aria-label="Regulator deck sections">
+  <button type="button" class="dtab on" data-tab="risk" role="tab" aria-selected="true">RISK MAP<i>sub-zone matrix · safety index</i></button>
+  <button type="button" class="dtab" data-tab="audit" role="tab" aria-selected="false">AUDIT LEDGER<i>hash chain · tamper test</i></button>
+  <button type="button" class="dtab" data-tab="service" role="tab" aria-selected="false">SERVICE LEVELS<i>SLA · uptime · calibration</i></button>
+  <button type="button" class="dtab" data-tab="inquiry" role="tab" aria-selected="false">INQUIRY<i>methodology radar · reports</i></button>
+</nav>
+        <div class="kpis k6">
+          <div class="kpi blue"><div class="l">COLLIERIES MONITORED</div>
+            <div class="v" id="rgK1">—</div><div class="d">ECL · BCCL · CCL · WCL · SECL zones</div></div>
+          <div class="kpi crit"><div class="l">ACTIVE LEVEL 3 WARNINGS</div>
+            <div class="v" id="rgK2">—</div><div class="d" id="rgK2d">across the coalfield</div></div>
+          <div class="kpi warn"><div class="l">MEAN RESPONSE TIME</div>
+            <div class="v" id="rgK3">—<small>min</small></div><div class="d" id="rgK3d">alert → Colliery Manager ACK</div></div>
+          <div class="kpi ok"><div class="l">MESH UPTIME · 90 d</div>
+            <div class="v" id="rgK4">—<small>%</small></div><div class="d" id="rgK4d">surface mesh + double ring</div></div>
+          <div class="kpi warn"><div class="l">CALIBRATIONS EXPIRED</div>
+            <div class="v" id="rgK5">—</div><div class="d" id="rgK5d">instruments past statutory due date</div></div>
+          <div class="kpi violet"><div class="l">COMPOSITE SAFETY INDEX</div>
+            <div class="v" id="rgK6">—</div><div class="d" id="rgK6d">regional weighted mean</div></div>
+        </div>
+
+        <div class="drow r21 d-feature" data-tab="risk">
+          <div class="panel">
+            <h4><span>COALFIELD GIS CLUSTER MAP · SUB-ZONE RISK MATRIX</span>
+              <span class="legend">
+                <span><i style="background:#4ade80;border-radius:50%;width:8px;height:8px"></i>NOMINAL</span>
+                <span><i style="background:#ff9538;border-radius:50%;width:8px;height:8px"></i>WATCH (L2)</span>
+                <span><i style="background:#ff4d4d;border-radius:50%;width:8px;height:8px"></i>LEVEL 3 / MESH COMPROMISED</span>
+              </span></h4>
+            <div class="pb">
+              <div class="giswrap" id="rgMapWrap" style="height:470px">
+                <canvas id="rgMap" role="img"
+                  aria-label="Regional map of coal subsidiary zones with colour coded colliery pins by live warning level"></canvas>
+                <div class="gisruler">DGMS REGIONAL MATRIX · REFRESH 30 s · SOURCE: NATIONAL STRATA TELEMETRY BUS</div>
+                <div class="canvasnote" data-canvas="rgMap" style="position:absolute;left:14px;bottom:12px;right:14px;z-index:5;padding:9px 11px;border-radius:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;line-height:1.5;letter-spacing:.02em;color:#cfd8e3;background:rgba(12,16,22,.92);border:1px solid rgba(124,198,240,.35);opacity:1;transition:opacity .4s"><b>RENDERER STARTING…</b> if this line stays on screen, this browser is not letting the map draw. Open this file in its own tab, or press <b>RENDERER CHECK</b> in the deck for the reason.</div>
+                <div class="gisreadout" id="rgReadout">HOVER A PIN FOR COLLIERY TELEMETRY</div>
+              </div>
+              <div style="display:flex;gap:9px;margin-top:11px;flex-wrap:wrap;align-items:center">
+                <span class="chip" id="rgMapCount">— PINS</span>
+                <span class="chip crit" id="rgMapRed">— LEVEL 3</span>
+                <span class="chip warn" id="rgMapAmb">— WATCH</span>
+                <span class="chip ok" id="rgMapOk">— NOMINAL</span>
+                <span style="flex:1"></span>
+                <div class="seg" role="group" aria-label="Risk weighting">
+                  <button class="on" data-w="live">LIVE WEIGHTING</button>
+                  <button data-w="worst">WORST-CASE PASS</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="deck">
+            <div class="panel">
+              <h4><span>AGGREGATED SAFETY INDEX · 0–100</span>
+                <span class="legend"><span id="rgIdxNote">THRESHOLD BREACH × HARDWARE UPTIME</span></span></h4>
+              <div class="pb">
+                <div class="roll" style="max-height:270px">
+                  <table class="tbl">
+                    <thead><tr><th>COLLIERY</th><th>ZONE</th><th>INDEX</th><th>L3</th><th>MESH</th></tr></thead>
+                    <tbody id="rgIdxBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="panel" id="rgMinePanel">
+              <h4><span>SELECTED COLLIERY DETAIL</span><span class="legend"><span id="rgMineSel">—</span></span></h4>
+              <div class="pb" id="rgMineBody"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="drow r21">
+          <div class="panel" data-tab="audit">
+            <h4><span>IMMUTABLE INCIDENT &amp; RESPONSE AUDIT LOG · HASH-CHAINED (READ-ONLY)</span>
+              <span class="legend"><span id="rgChainState">CHAIN VERIFIED ✓</span></span></h4>
+            <div class="pb">
+              <div style="display:flex;gap:9px;margin-bottom:11px;flex-wrap:wrap;align-items:center">
+                <span class="chip" id="rgChainTip">HEAD — · 0 BLOCKS</span>
+                <span style="flex:1"></span>
+                <button class="btnx" id="rgVerifyBtn">VERIFY CHAIN</button>
+                <button class="btnx" id="rgTamperBtn">TAMPER TEST</button>
+                <button class="btnx" id="rgExportBtn">EXPORT LEDGER</button>
+              </div>
+              <div class="ledger" id="rgLedger" style="max-height:330px;overflow-y:auto"></div>
+            </div>
+          </div>
+
+          <div class="panel" data-tab="service">
+            <h4><span>OPERATOR RESPONSE TIME · SLA BULLET TRACKER</span>
+              <span class="legend"><span id="rgSlaNote">TARGET ≤ 5 MIN · L2 15 MIN · L3 30 MIN</span></span></h4>
+            <div class="pb">
+              <div class="kpis k3" style="margin-bottom:14px">
+                <div class="kpi ok"><div class="l">WITHIN SLA</div><div class="v" id="rgSlaPass">—</div></div>
+                <div class="kpi crit"><div class="l">SLA BREACHES</div><div class="v" id="rgSlaFail">—</div></div>
+                <div class="kpi warn"><div class="l">WORST ACK</div><div class="v" id="rgSlaWorst">—</div></div>
+              </div>
+              <div id="rgSlaList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="drow r2" data-tab="service">
+          <div class="panel">
+            <h4><span>MESH NETWORK UPTIME HEATMAP · DAILY %</span>
+              <span class="legend"><span id="rgUptMine">—</span></span></h4>
+            <div class="pb">
+              <div style="display:flex;gap:9px;margin-bottom:12px;flex-wrap:wrap;align-items:center">
+                <div class="field" style="margin-top:0;flex:0 0 260px">
+                  <label for="rgUptSel">COLLIERY</label>
+                  <select id="rgUptSel"></select>
+                </div>
+                <span class="chip" id="rgUptAvg">90-d MEAN —</span>
+                <span class="chip crit" id="rgUptWorst">WORST DAY —</span>
+              </div>
+              <div class="calwrap">
+                <div class="calmonts" id="rgCalMonths"></div>
+                <div class="cal" id="rgCal"></div>
+              </div>
+              <div class="calleg">
+                <span>LESS</span>
+                <i style="background:#2a2724"></i><i style="background:#3d5a45"></i>
+                <i style="background:#3f8f57"></i><i style="background:#4ade80"></i>
+                <i style="background:#8bf5ac"></i><span>MORE</span>
+                <span style="margin-left:auto" id="rgCalTip">HOVER A CELL FOR THE DAILY UPTIME RECORD</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h4><span>SENSOR CALIBRATION LEDGER · STATUTORY COMPLIANCE</span>
+              <span class="legend"><span id="rgCalCount">— FLAGGED</span></span></h4>
+            <div class="pb">
+              <div style="display:flex;gap:9px;margin-bottom:11px;flex-wrap:wrap;align-items:center">
+                <div class="seg" id="rgCalFilter" role="group" aria-label="Calibration filter">
+                  <button class="on" data-cf="all">ALL</button>
+                  <button data-cf="expired">EXPIRED</button>
+                  <button data-cf="due">DUE ≤ 30 d</button>
+                </div>
+                <span style="flex:1"></span>
+                <span class="chip" id="rgCalNote">—</span>
+              </div>
+              <div class="roll" style="max-height:300px">
+                <table class="tbl">
+                  <thead><tr><th>NODE</th><th>COLLIERY</th><th>INSTRUMENT</th><th>LAST CAL.</th><th>DUE</th><th>STATE</th><th></th></tr></thead>
+                  <tbody id="rgCalBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="drow r2" data-tab="inquiry">
+          <div class="panel">
+            <h4><span>CROSS-MINE METHODOLOGY RADAR · LONGWALL vs BORD &amp; PILLAR</span>
+              <span class="legend"><span id="rgRadarBlock">—</span></span></h4>
+            <div class="pb">
+              <div style="display:flex;gap:9px;margin-bottom:11px;flex-wrap:wrap;align-items:center">
+                <div class="field" style="margin-top:0;flex:0 0 250px">
+                  <label for="rgRadarSel">GEOLOGICAL BLOCK</label>
+                  <select id="rgRadarSel"></select>
+                </div>
+                <div class="seg" role="group" aria-label="Method normalisation">
+                  <button class="on" data-rn="raw">RAW SCORES</button>
+                  <button data-rn="norm">NORMALISED</button>
+                </div>
+              </div>
+              <div class="radarwrap"><canvas id="rgRadar" role="img" aria-label="Radar comparison of longwall and bord and pillar extraction performance"></canvas></div>
+              <div class="rlegend">
+                <span><i style="background:#7cc6f0"></i>LONGWALL</span>
+                <span><i style="background:#ffb84d"></i>BORD &amp; PILLAR</span>
+                <span style="color:var(--faint)">AXES: SUBSIDENCE SEVERITY · ALERT FREQUENCY · RESPONSE SPEED · MESH UPTIME · CALIBRATION COMPLIANCE · ABATEMENT SCORE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h4><span>AUTO-POPULATED INQUIRY REPORTS</span><span class="legend"><span id="rgRepState">TEMPLATE READY</span></span></h4>
+            <div class="pb">
+              <div class="field">
+                <label for="rgRepMine">COLLIERY</label>
+                <select id="rgRepMine"></select>
+              </div>
+              <div class="field">
+                <label for="rgRepDate">INCIDENT / REPORT DATE</label>
+                <input id="rgRepDate" type="date" value="2026-09-17">
+              </div>
+              <div class="field">
+                <label for="rgRepType">INQUIRY TYPE</label>
+                <select id="rgRepType">
+                  <option value="surface">Localised surface failure / subsidence damage</option>
+                  <option value="strata">Strata control incident (roof / pillar)</option>
+                  <option value="mesh">Monitoring system non-availability</option>
+                  <option value="routine">Routine statutory inspection return</option>
+                </select>
+              </div>
+              <div class="lay" id="rgRepParts" style="margin-top:12px"></div>
+              <div style="display:flex;gap:9px;margin-top:11px">
+                <button class="btnx pri" id="rgRepBtn" style="flex:1">GENERATE INQUIRY REPORT</button>
+                <button class="btnx" id="rgRepDl" style="flex:0 0 auto">DOWNLOAD HTML</button>
+              </div>
+              <div class="hintbox" id="rgRepOut"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="js/02-micro3d.js"></script>
+
+<script src="js/03-sensor-cells.js"></script>
+
+<script src="js/04-surface-plan.js"></script>
+
+<script src="js/05-underground-cutaway.js"></script>
+
+<script src="js/06-app.js"></script>
+<script src="js/07-underground-3d.bundle.js"></script>
+
+<script src="js/08-decks-core.js"></script>
+<script src="js/09-access-control.js"></script>
+<script src="js/10-deck-operator.js"></script>
+<script src="js/11-deck-planner.js"></script>
+<script src="js/12-deck-regulator.js"></script>
+<script src="js/13-blackbox-cloud.js"></script>
+</body>
+</html>
